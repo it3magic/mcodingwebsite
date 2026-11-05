@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { FileSpreadsheet, Mail, Zap, Download, ExternalLink, Bell, MessageCircle, CreditCard, Wrench, ClipboardList, Car, WalletCards } from "lucide-react";
+import { FileSpreadsheet, Mail, Zap, Download, ExternalLink, Bell, MessageCircle, CreditCard, Wrench, ClipboardList, Car, WalletCards, Package } from "lucide-react";
 import { isAuthenticated } from "@/lib/auth";
 import LogoutButton from "@/components/admin/logout-button";
 
@@ -196,6 +196,18 @@ export default async function AdminDashboardPage() {
               <p className="text-sm text-gray-400">
                 VAT, job costs, profit and cash allocations
               </p>
+            </Link>
+
+            {/* Product Management */}
+            <Link
+              href="/admin/products"
+              className="group bg-gradient-to-br from-amber-900/20 to-zinc-900/40 border border-white/10 rounded-xl p-6 hover:border-amber-500/40 transition-all"
+            >
+              <div className="mb-4 inline-flex rounded-lg bg-amber-500/15 p-3">
+                <Package className="text-amber-400" size={24} />
+              </div>
+              <h3 className="text-lg font-bold text-white mb-2">Product Management</h3>
+              <p className="text-sm text-gray-400">Add, edit and remove website products</p>
             </Link>
 
             {/* My Garage */}

@@ -1,8 +1,9 @@
 import { MetadataRoute } from 'next';
-import { products } from './products/products-data';
+import { getCatalog } from '@/lib/product-catalog';
 import { blogPosts } from './blog/blog-data';
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const products = await getCatalog();
   const baseUrl = 'https://m-coding.ie';
 
   // Static pages

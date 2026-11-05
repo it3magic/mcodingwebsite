@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ProductCard } from "./product-card";
-import { products } from "./products-data";
+import { getCatalog } from "@/lib/product-catalog";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -30,7 +30,10 @@ const extractNumericPrice = (priceStr: string): string => {
   return match ? match[1] : "0";
 };
 
-export default function ProductsPage() {
+export const dynamic = "force-dynamic";
+
+export default async function ProductsPage() {
+  const products = await getCatalog();
   // Generate ItemList Schema (JSON-LD) for product catalog
   const itemListSchema = {
     "@context": "https://schema.org/",

@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { products } from "../products-data";
+import { getCatalog } from "@/lib/product-catalog";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -8,7 +8,7 @@ type Props = {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const product = products.find((p) => p.slug === slug);
+  const product = (await getCatalog()).find((p) => p.slug === slug);
 
   if (!product) {
     return {
