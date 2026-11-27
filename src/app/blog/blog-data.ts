@@ -481,14 +481,22 @@ Let's explore each iDrive generation to help you identify which system you have.
 
 The easiest way to identify your exact iDrive system is through the navigation menu:
 
-### Step-by-Step Instructions:
+### NBT Navigation Version
+
+On BMW NBT, open **Navigation**, select **Map**, and press **OPTION** on the iDrive controller. Scroll down to **Navigation system version** (sometimes shown as **Navigation Version**) and press the controller to open it. Take a clear photo of the whole screen and send it to us on WhatsApp, making sure we can read the **Road Map** line and the software code underneath. In the screenshot below, **Road Map EUROPE WEST Next 2025** is the map version, and **NBT_L15184A** identifies the NBT system.
+
+![BMW NBT Navigation Version screen showing Road Map EUROPE WEST Next 2025 and NBT_L15184A](/nbt-navigation-version.png)
+
+[Watch how to find the BMW NBT navigation system version](/nbt-navigation-walkthrough.mp4)
+
+### Other iDrive Systems
 
 1. **Enter Navigation** - Press the NAV button or go to Navigation in the main menu
 2. **Select MAP** - Choose the map view
 3. **Press the Option Button** - Press the option/menu button on the iDrive controller
 4. **Scroll to Navigation Settings** - Navigate down to find Navigation Settings
 5. **Find Version Info:**
-   - **CIC, NBT, ID4:** Look for "Navigation Version"
+   - **CIC, ID4:** Look for "Navigation Version"
    - **ID5, ID6:** Look for "Position and Version"
 
 The version number displayed will tell you exactly which system you have. If you're unsure, send us a photo and we'll help identify it.
@@ -612,7 +620,7 @@ NBT EVO ID4 systems can be **flashed with NBT EVO ID5 or ID6 software** to enabl
 
 ### How to Identify NBT EVO ID4:
 
-The only reliable way is to **[check your navigation version](#check-your-idrive-version)**. If you have:
+The only reliable way is to **[check your navigation version](#how-to-check-your-idrive-version)**. If you have:
 - Production date of 2015-2016
 - 3 Series (F30/F31) or 4 Series (F32/F33/F36)
 - NBT-style vertical menu interface
@@ -792,7 +800,7 @@ Still not sure which iDrive system you have? We're here to help:
     category: "Coding",
     author: "M Coding Ireland",
     publishDate: "2025-12-17",
-    lastModified: "2025-12-17",
+    lastModified: "2026-11-27",
     featuredImage: "/Main.JPEG",
     tags: ["iDrive", "Apple CarPlay", "Android Auto", "NBT EVO", "BMW Technology", "Coding"],
     readTime: "12 min read"

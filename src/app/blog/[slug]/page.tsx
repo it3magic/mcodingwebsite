@@ -269,6 +269,22 @@ export default async function BlogPostPage({
                   },
                   a: ({node, href, children, ...props}) => {
                     const linkText = children?.toString() || '';
+                    if (href && /^\/(?!\/)[\w/-]+\.mp4$/.test(href)) {
+                      return (
+                        <video
+                          aria-label={linkText}
+                          className="mt-4 block h-auto w-full max-w-3xl rounded-lg bg-black"
+                          controls
+                          playsInline
+                          preload="metadata"
+                          width={1440}
+                          height={874}
+                        >
+                          <source src={href} type="video/mp4" />
+                          <a href={href}>{children}</a>
+                        </video>
+                      );
+                    }
                     const isCtaLink = linkText.includes('View') || linkText.includes('Contact') || linkText.includes('Book') || linkText.includes('Get') || linkText.includes('Learn') || linkText.includes('Read') || linkText.includes('See') || linkText.includes('Explore') || linkText.includes('Discover') || linkText.includes('Check');
                     const isWhatsAppLink = href?.includes('wa.me');
 
