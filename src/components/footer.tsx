@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { MapPin, Phone, Mail } from "lucide-react";
+import { business } from "@/lib/business";
 
 export function Footer() {
   return (
@@ -19,7 +20,7 @@ export function Footer() {
               />
             </div>
             <p className="text-sm text-gray-400 mb-4">
-              Ireland's first complete BMW & MINI specialist combining servicing, coding, remapping, and retrofitting.
+              BMW &amp; MINI servicing, coding, remapping and retrofitting in Ardfinnan, Co. Tipperary.
             </p>
             <div className="h-1 w-20 m-gradient rounded-full" />
           </div>
@@ -79,15 +80,15 @@ export function Footer() {
             <ul className="space-y-3">
               <li className="flex items-start space-x-3 text-sm text-gray-400">
                 <MapPin size={16} className="mt-0.5 flex-shrink-0" />
-                <span>Ardfinnan, Co. Tipperary E91YX50</span>
+                <Link href="/contact#location" className="hover:text-white">{business.locality}, {business.county} {business.eircode}</Link>
               </li>
               <li className="flex items-start space-x-3 text-sm text-gray-400">
                 <Phone size={16} className="mt-0.5 flex-shrink-0" />
-                <span>0876096830</span>
+                <a href={`tel:${business.phone}`} className="hover:text-white">{business.displayPhone}</a>
               </li>
               <li className="flex items-start space-x-3 text-sm text-gray-400">
                 <Mail size={16} className="mt-0.5 flex-shrink-0" />
-                <span>mcodingireland@gmail.com</span>
+                <a href={`mailto:${business.email}`} className="break-all hover:text-white">{business.email}</a>
               </li>
             </ul>
           </div>
@@ -99,7 +100,7 @@ export function Footer() {
               © {new Date().getFullYear()} M Coding. All rights reserved.
             </p>
             <p className="text-sm text-gray-400">
-              BMW-Registered Specialist | Ardfinnan, Co. Tipperary E91YX50
+              BMW-Registered Specialist | {business.locality}, {business.county} {business.eircode}
             </p>
           </div>
         </div>

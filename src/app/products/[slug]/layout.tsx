@@ -12,12 +12,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!product) {
     return {
-      title: "Product Not Found | M Coding Ireland",
+      title: "Product Not Found",
       description: "The requested product could not be found.",
     };
   }
 
-  const title = product.seoTitle || `${product.name} | M Coding Ireland`;
+  const title = product.seoTitle?.replace(/\s*\|\s*M Coding Ireland$/i, "") || product.name;
   const description = product.seoDescription || product.description;
   const keywords = product.seoKeywords?.join(", ") || product.category;
   const imageUrl = product.images[0]?.startsWith("/")

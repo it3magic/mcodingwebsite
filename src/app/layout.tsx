@@ -6,6 +6,7 @@ import Script from "next/script";
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
 import ChatBot from "@/components/ChatBot";
+import { business } from "@/lib/business";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -79,32 +80,32 @@ export default function RootLayout({
 }>) {
   const structuredData = {
     "@context": "https://schema.org",
-    "@type": "AutomotiveBusiness",
+    "@type": "AutoRepair",
     "name": "M Coding Ireland",
     "image": "https://m-coding.ie/m-logo.png",
     "description": "Ireland's first complete BMW & MINI specialist. BMW-registered servicing, coding, performance remapping, and OEM retrofitting.",
     "url": "https://m-coding.ie",
-    "telephone": "+353876096830",
-    "email": "mcodingireland@gmail.com",
+    "telephone": business.phone,
+    "email": business.email,
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Ardfinnan",
-      "addressLocality": "Ardfinnan",
-      "addressRegion": "Co. Tipperary",
-      "postalCode": "E91YX50",
+      "streetAddress": business.locality,
+      "addressLocality": business.locality,
+      "addressRegion": business.county,
+      "postalCode": business.eircode,
       "addressCountry": "IE"
     },
     "geo": {
       "@type": "GeoCoordinates",
-      "latitude": "52.3537",
-      "longitude": "-7.8976"
+      "latitude": business.latitude,
+      "longitude": business.longitude
     },
     "openingHoursSpecification": [
       {
         "@type": "OpeningHoursSpecification",
         "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        "opens": "09:00",
-        "closes": "17:00"
+        "opens": business.weekdayHours.opens,
+        "closes": business.weekdayHours.closes
       }
     ],
     "priceRange": "€€",
@@ -146,63 +147,10 @@ export default function RootLayout({
         }
       }
     ],
+    "hasMap": business.googleProfileUrl,
     "sameAs": [
+      business.googleProfileUrl,
       "https://www.facebook.com/mcodingireland"
-    ]
-  };
-
-  // Aggregate review schema for star ratings in search results
-  const reviewSchema = {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "M Coding Ireland",
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "5.0",
-      "reviewCount": "27",
-      "bestRating": "5",
-      "worstRating": "1"
-    },
-    "review": [
-      {
-        "@type": "Review",
-        "author": {
-          "@type": "Person",
-          "name": "Michael Brennan"
-        },
-        "reviewRating": {
-          "@type": "Rating",
-          "ratingValue": "5",
-          "bestRating": "5"
-        },
-        "reviewBody": "Ireland's best BMW specialist, hands down. From servicing to coding, they do it all. Transparent pricing, excellent communication, and expert knowledge. 5 stars!"
-      },
-      {
-        "@type": "Review",
-        "author": {
-          "@type": "Person",
-          "name": "Daniel Nieroda"
-        },
-        "reviewRating": {
-          "@type": "Rating",
-          "ratingValue": "5",
-          "bestRating": "5"
-        },
-        "reviewBody": "I always use Mcoding for all my BMWs. They've been taking care of my cars for a long time, always making sure everything is in top condition and serviced on time. Reliable, professional, and truly passionate about what they do."
-      },
-      {
-        "@type": "Review",
-        "author": {
-          "@type": "Person",
-          "name": "Joan Lestor-O'Connell"
-        },
-        "reviewRating": {
-          "@type": "Rating",
-          "ratingValue": "5",
-          "bestRating": "5"
-        },
-        "reviewBody": "Extremely professional and knowledgeable service. The team went above and beyond to explain everything and ensure my BMW was running perfectly."
-      }
     ]
   };
 
@@ -230,10 +178,6 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewSchema) }}
         />
       </head>
       <body suppressHydrationWarning className="antialiased font-sans">

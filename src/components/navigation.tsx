@@ -48,7 +48,7 @@ export function Navigation() {
               </Link>
             ))}
             <Link
-              href="/services#pricing"
+              href="/contact#enquiry"
               className="ml-4 px-6 py-2.5 bg-gradient-to-r from-blue-600 via-purple-600 to-red-600 text-white text-sm font-semibold rounded-lg hover:opacity-90 transition-all shadow-lg shadow-blue-500/20"
             >
               Book Service
@@ -80,7 +80,7 @@ export function Navigation() {
                 </Link>
               ))}
               <Link
-                href="/services#pricing"
+                href="/contact#enquiry"
                 onClick={() => setIsOpen(false)}
                 className="mx-4 px-6 py-3 bg-gradient-to-r from-blue-600 via-purple-600 to-red-600 text-white text-sm font-semibold rounded-lg hover:opacity-90 transition-all text-center shadow-lg shadow-blue-500/20"
               >

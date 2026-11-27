@@ -239,7 +239,7 @@ export const products: Product[] = [
 
 Not sure which iDrive system you have? **[Check our iDrive identification guide](/blog/bmw-idrive-systems-guide)** to find out.
 
-**Need Android Auto?** If you need Android Auto support, or have a different iDrive system (CIC, NBT, MGU), check out our **[CarPlay & Android Auto Retrofit](/products/carplay-android-auto-retrofit)** which works with all BMW models.`,
+**Need Android Auto?** If you need Android Auto support, or have a different iDrive system (CIC, NBT, MGU), check our **[CarPlay & Android Auto Retrofit](/products/carplay-android-auto-retrofit)** page for compatible models and fitting options.`,
     features: [
       "Native BMW CarPlay integration",
       "Wireless connectivity",
@@ -590,7 +590,7 @@ Not sure which iDrive system you have? **[Check our iDrive identification guide]
       "/zf-image2.jpg",
       "/zf-image3.jpg",
     ],
-    description: "Professional ZF & DCT transmission service with high-quality parts and dealer-level tools",
+    description: "BMW ZF and DCT gearbox servicing in Ardfinnan, Co. Tipperary. Check compatible transmissions, fluid options, pricing and overnight drop-off requirements.",
     fullDescription: "Comprehensive transmission service using high-quality ZF parts and oil. All procedures are done to the highest standard using dealer-level tools and diagnostics.\n\n**Important:** Your car needs to be left overnight the day prior to the booking date to allow the transmission to cool down to the required temperature for proper servicing.",
     features: [
       "High quality ZF parts and oil",
@@ -780,14 +780,14 @@ The **ACE 3.0 PRO** includes both front and rear cameras as standard, a built-in
       "/MMI/f10.png",
       "/MMI/f30.png",
     ],
-    description: "Retrofit Apple CarPlay and Android Auto to your BMW with MMI Box or Aftermarket Screen",
+    description: "Add wireless Apple CarPlay and Android Auto to a compatible BMW with an MMI box or replacement screen. Fitting in Ardfinnan, Co. Tipperary.",
     fullDescription: `Add wireless Apple CarPlay and Android Auto to your BMW with our professional retrofit solutions. We offer two options depending on your vehicle and preferences.
 
 The **MMI Box** connects to your existing iDrive screen, keeping the original OEM appearance while adding CarPlay/Android Auto functionality. Control is via the iDrive controller.
 
 The **Aftermarket Screen** replaces your original display with a larger 10.25" touchscreen. This Linux-based unit runs CarPlay and Android Auto only - it is not a standalone Android tablet. Touch control works exclusively within CarPlay/Android Auto.
 
-All options include professional fitting and full system integration.`,
+All options include professional fitting and full system integration. **[Check your BMW iDrive version](/blog/bmw-idrive-systems-guide#how-to-check-your-idrive-version)** before enquiring so we can confirm compatibility.`,
     features: [
       "Wireless Apple CarPlay",
       "Wireless Android Auto",

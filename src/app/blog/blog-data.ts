@@ -529,8 +529,7 @@ The version number displayed will tell you exactly which system you have. If you
 **Native CarPlay:** Not supported
 
 **Retrofit Options:**
-- MMI Box retrofit: From €350 fitted
-- Aftermarket screen replacement
+- MMI box or replacement screen, subject to your BMW model and iDrive version
 
 **[Contact Us About CCC Upgrades](/contact)**
 
@@ -562,10 +561,9 @@ The version number displayed will tell you exactly which system you have. If you
 **Native CarPlay:** Not supported
 
 **Retrofit Options:**
-- MMI Box retrofit: From €350 fitted
-- Aftermarket screen replacement
+- MMI box or replacement screen, subject to your BMW model and iDrive version
 
-**[View CIC CarPlay Retrofit](/products)**
+**[Explore CarPlay and Android Auto retrofits for CIC](/products/carplay-android-auto-retrofit)**
 
 ---
 
@@ -595,11 +593,10 @@ The version number displayed will tell you exactly which system you have. If you
 **Native CarPlay:** Not supported on standard NBT
 
 **Retrofit Options:**
-- MMI Box retrofit: From €250 fitted
-- Aftermarket screen replacement: From €450 fitted
+- MMI box or replacement screen, depending on your BMW model
 - NBT EVO retrofit: From €1,200 fitted
 
-**[Learn About NBT Upgrades](/contact)**
+**[See retrofit options and current pricing for NBT](/products/carplay-android-auto-retrofit)**
 
 ---
 
@@ -638,7 +635,7 @@ There's a good chance you have NBT EVO ID4 hardware that can be upgraded.
 
 This is significantly more affordable than a full NBT EVO hardware retrofit and gives you the same CarPlay functionality.
 
-**[Book ID4 to ID5 Flash](/services#pricing)**
+**[Ask about an NBT EVO ID4 upgrade](/contact?service=NBT%20EVO%20ID4%20upgrade#enquiry)**
 
 ---
 
@@ -670,7 +667,7 @@ This is significantly more affordable than a full NBT EVO hardware retrofit and 
 - Takes approximately 30 minutes
 - Fullscreen wireless CarPlay support
 
-**[Book CarPlay Activation](/services#pricing)**
+**[View native Apple CarPlay activation for NBT EVO](/products/apple-carplay-activation)**
 
 ---
 
@@ -773,8 +770,8 @@ This is significantly more affordable than a full NBT EVO hardware retrofit and 
 | **System** | **Years** | **CarPlay** | **Solution** | **Price** |
 |:-----------|:----------|:------------|:-------------|:----------|
 | CCC | 2001-2008 | No | MMI Box or Aftermarket Screen | From €350 |
-| CIC | 2008-2012 | No | MMI Box or Aftermarket Screen | From €350 |
-| NBT | 2012-2016 | No | MMI Box / Aftermarket / EVO Retrofit | €250-€1,200 |
+| CIC | 2008-2012 | No | MMI box or replacement screen | [See retrofit pricing](/products/carplay-android-auto-retrofit) |
+| NBT | 2012-2016 | No | MMI box, replacement screen or EVO retrofit | [See retrofit pricing](/products/carplay-android-auto-retrofit) |
 | NBT EVO ID4 | 2015-2016 | Yes | Software Flash to ID5/ID6 | €350 |
 | NBT EVO ID5/ID6 | 2016-2019 | Yes | Coding Activation | €120 |
 | MGU | 2019-2022 | Yes | Factory Enabled | - |
@@ -793,7 +790,7 @@ Still not sure which iDrive system you have? We're here to help:
 
 **[Get a Quote](https://wa.me/353876096830?text=Hi%2C%20I%27m%20not%20sure%20which%20iDrive%20system%20I%20have.%20Can%20you%20help%20me%20identify%20it%3F)**
 
-**[View All CarPlay Products](/products)**
+**[Compare CarPlay and Android Auto retrofit options](/products/carplay-android-auto-retrofit)**
 
 **[Contact Us for Consultation](/contact)**
     `,
