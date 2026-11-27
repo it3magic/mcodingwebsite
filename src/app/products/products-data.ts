@@ -72,11 +72,13 @@ export const products: Product[] = [
     video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
     hasVideo: false, // Disabled for now - will be enabled when custom video is added
     seoTitle: "BMW & MINI Region Change in Munster",
-    seoDescription: "BMW and MINI iDrive region changes for Japanese, US and Australian imports. European maps and Irish radio settings, fitted in Ardfinnan, Co. Tipperary.",
-    description: "iDrive region changes for imported BMWs and MINIs at our workshop in Ardfinnan, Co. Tipperary.",
-    fullDescription: `Bought a BMW or MINI imported from Japan, the USA or Australia? We code compatible iDrive systems for use in Ireland at our workshop in Ardfinnan, Co. Tipperary.
+    seoDescription: `BMW & MINI iDrive region changes ${regionChangeStartingPrice.toLowerCase()}. European maps and Irish radio for imports. Tipperary workshop or remote coding for supported units.`,
+    description: "iDrive region changes for imported BMWs and MINIs. Workshop appointments in Tipperary and remote coding for supported units.",
+    fullDescription: `Bought a BMW or MINI imported from Japan, the USA or Australia? We code compatible iDrive systems for use in Ireland.
 
-If your Japanese import still shows Japanese maps or misses Irish FM stations, we can check the iDrive version, install the latest European maps available for it and adjust the radio for local stations. Daytime running light (DRL) settings and unwanted startup messages or tones can also be adjusted where supported.`,
+If your Japanese import still shows Japanese maps or misses Irish FM stations, we can check the iDrive version, install the latest European maps available for it and adjust the radio for local stations. Daytime running light (DRL) settings and unwanted startup messages or tones can also be adjusted where supported.
+
+We also offer **remote region change coding** for supported BMW and MINI iDrive units. Use our iDrive guide to identify your system before enquiring. If your unit needs in-person programming, we can book it into our workshop in Ardfinnan, Co. Tipperary.`,
     features: [
       "Complete navigation system region update",
       "Latest European maps available for your iDrive version",
@@ -88,11 +90,12 @@ If your Japanese import still shows Japanese maps or misses Irish FM stations, w
     specifications: {
       "Service Time": "1-2 hours",
       "Warranty": "12 months",
+      "Installation": "Workshop or remote",
       "Compatible Models": "All Large Screen BMW & MINI with iDrive",
       "iDrive Versions": "CIC, NBT, NBT EVO, MGU, ID8, ID8.5",
     },
     compatibility: "We work with compatible BMW and MINI navigation systems, including CIC, NBT, NBT EVO, MGU, iDrive 8 and iDrive 8.5. Use the iDrive guide on this page to find your system.",
-    installation: "We carry out the work by appointment in Ardfinnan, Co. Tipperary (E91 YX50). We test the updated navigation and radio settings after programming.",
+    installation: "Remote coding is available for supported iDrive units. If your car needs in-person programming, book an appointment at our workshop in Ardfinnan, Co. Tipperary (E91 YX50).",
     faqs: [
       {
         question: "Can you convert a Japanese import BMW or MINI for use in Ireland?",
@@ -103,8 +106,8 @@ If your Japanese import still shows Japanese maps or misses Irish FM stations, w
         answer: "Pricing depends on the iDrive version. Use our iDrive guide to identify your system, then select it above to see the price for your version.",
       },
       {
-        question: "Where is the region change done?",
-        answer: "The work is done by appointment at our workshop in Ardfinnan, Co. Tipperary, E91 YX50. We check the car's iDrive version before confirming the work.",
+        question: "Can you do my BMW or MINI region change remotely?",
+        answer: "Yes, for supported iDrive units. Identify your iDrive version using our guide and select it above. If your unit needs in-person programming, the work is done by appointment in Ardfinnan, Co. Tipperary.",
       },
     ],
     inStock: true,
