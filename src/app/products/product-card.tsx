@@ -6,15 +6,7 @@ import Link from "next/link";
 import { trackWhatsAppClick, trackProductView } from "@/components/GoogleAnalytics";
 import type { Product } from "./products-data";
 
-// Pricing map for Region Change service based on iDrive Version
-const regionPricing: Record<string, string> = {
-  "CIC": "€350",
-  "NBT": "€250",
-  "NBT EVO": "€350",
-  "MGU": "€570",
-  "ID8": "€600",
-  "ID8.5": "€1500",
-};
+import { getRegionChangePrice, regionChangeGuideUrl } from "@/lib/region-change";
 
 // Pricing map for Reversing Camera based on Vehicle Model
 const reversingCameraPricing: Record<string, string> = {
@@ -199,11 +191,13 @@ export function ProductCard({ product }: { product: Product }) {
     }
   }, [selectedOption1, product.name]);
 
+  const isRegionChange = product.slug === "region-change";
+  const selectedRegionPrice = isRegionChange ? getRegionChangePrice(selectedOption1) : undefined;
+  const canEnquire = !isRegionChange || Boolean(selectedRegionPrice);
+
   // Calculate dynamic price for products with options
   const displayPrice = useMemo(() => {
-    if (product.name === "Region Change" && selectedOption1) {
-      return regionPricing[selectedOption1] || product.price;
-    }
+    if (selectedRegionPrice) return selectedRegionPrice;
     if (product.name === "BMW Genuine Reversing Camera" && selectedOption1) {
       return reversingCameraPricing[selectedOption1] || product.price;
     }
@@ -252,9 +246,11 @@ export function ProductCard({ product }: { product: Product }) {
       return `€${total}`;
     }
     return product.price;
-  }, [product.name, product.price, selectedOption1, selectedOption2, selectedOption3, selectedOption4, selectedOption5, selectedOption6]);
+  }, [product.name, product.price, selectedRegionPrice, selectedOption1, selectedOption2, selectedOption3, selectedOption4, selectedOption5, selectedOption6]);
 
   const handleEnquire = () => {
+    if (!canEnquire) return;
+
     // Track product enquiry
     trackWhatsAppClick(`Product: ${product.name}`);
     trackProductView(product.name);
@@ -288,7 +284,8 @@ export function ProductCard({ product }: { product: Product }) {
       }
     }
 
-    message += `\n*Total Price:* ${displayPrice}\n\nCould you provide more details?`;
+    message += `\n*Total Price:* ${displayPrice}\n\n`;
+    message += isRegionChange ? "I’d like to book. My BMW or MINI model and year: " : "Could you provide more details?";
 
     // WhatsApp URL with Ireland country code (+353)
     const phoneNumber = "353876096830";
@@ -467,6 +464,12 @@ export function ProductCard({ product }: { product: Product }) {
               </select>
             </div>
 
+            {isRegionChange && (
+              <Link href={regionChangeGuideUrl} className="inline-block text-sm text-blue-300 underline underline-offset-4 hover:text-white">
+                Find your BMW iDrive version
+              </Link>
+            )}
+
             {product.options.dropdown2 && (
               <div>
                 <label className="block text-sm font-medium text-gray-300 mb-2">
@@ -506,7 +509,8 @@ export function ProductCard({ product }: { product: Product }) {
             </Link>
             <button
               onClick={handleEnquire}
-              className={`px-4 py-2 rounded-lg font-semibold transition-all flex items-center space-x-2 text-sm ${
+              disabled={!canEnquire}
+              className={`px-4 py-2 rounded-lg font-semibold transition-all flex items-center space-x-2 text-sm disabled:cursor-not-allowed disabled:opacity-50 ${
                 product.inStock
                   ? "bg-gradient-to-r from-blue-600 via-purple-600 to-red-600 text-white hover:opacity-90"
                   : "bg-gradient-to-r from-blue-600 via-purple-600 to-red-600 text-white hover:opacity-90"

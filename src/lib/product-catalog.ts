@@ -3,6 +3,7 @@ import { promises as fs } from "fs";
 import os from "os";
 import path from "path";
 import { products as builtIn, type Product } from "@/app/products/products-data";
+import { regionChangeOptions, regionChangeStartingPrice } from "@/lib/region-change";
 
 export type CatalogState = { overrides: Record<string, Product>; hidden: string[] };
 const key = "managed-products-v1";
@@ -29,7 +30,12 @@ export async function getCatalog(): Promise<Product[]> {
   const state = await getCatalogState();
   const existing = builtIn.map((product) => state.overrides[product.slug] || product);
   const added = Object.values(state.overrides).filter((product) => !builtIn.some((entry) => entry.slug === product.slug));
-  return [...existing, ...added].filter((product) => !state.hidden.includes(product.slug));
+  return [...existing, ...added]
+    .filter((product) => !state.hidden.includes(product.slug))
+    .map((product) => product.slug === "region-change"
+      ? { ...product, price: regionChangeStartingPrice, hasOptions: true, options: regionChangeOptions }
+      : product
+    );
 }
 
 const text = (value: unknown, limit = 5000) => typeof value === "string" ? value.trim().slice(0, limit) : "";

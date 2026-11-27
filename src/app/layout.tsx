@@ -81,6 +81,7 @@ export default function RootLayout({
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "AutoRepair",
+    "@id": "https://m-coding.ie/#business",
     "name": "M Coding Ireland",
     "image": "https://m-coding.ie/m-logo.png",
     "description": "Ireland's first complete BMW & MINI specialist. BMW-registered servicing, coding, performance remapping, and OEM retrofitting.",

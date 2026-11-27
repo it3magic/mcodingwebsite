@@ -4,6 +4,7 @@ import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
 import type { Product } from "../products-data";
 import { ChevronLeft, ChevronRight, ChevronDown, Play, Check, X, ArrowLeft, ShoppingCart, Info, Wrench, Shield, HelpCircle } from "lucide-react";
+import { getRegionChangePrice, regionChangeGuideUrl } from "@/lib/region-change";
 
 // ACE Comparison Table Component
 function ACEComparisonTable() {
@@ -197,6 +198,8 @@ function CarPlayComparisonTable() {
 }
 
 export default function ProductDetailClient({ product, products }: { product: Product; products: Product[] }) {
+  const isRegionChange = product.slug === "region-change";
+  const pageHeading = isRegionChange ? product.seoTitle || product.name : product.name;
 
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [showVideo, setShowVideo] = useState(false);
@@ -219,15 +222,8 @@ export default function ProductDetailClient({ product, products }: { product: Pr
   const [selectedOption5, setSelectedOption5] = useState("");
   const [selectedOption6, setSelectedOption6] = useState("");
 
-  // Pricing map for Region Change
-  const regionPricing: Record<string, string> = {
-    "CIC": "€350",
-    "NBT": "€250",
-    "NBT EVO": "€350",
-    "MGU": "€570",
-    "ID8": "€600",
-    "ID8.5": "€1500",
-  };
+  const selectedRegionPrice = isRegionChange ? getRegionChangePrice(selectedOption1) : undefined;
+  const canEnquire = !isRegionChange || Boolean(selectedRegionPrice);
 
   // Pricing map for Reversing Camera
   const reversingCameraPricing: Record<string, string> = {
@@ -472,9 +468,7 @@ export default function ProductDetailClient({ product, products }: { product: Pr
   }, [selectedOption2, product.name]);
 
   const displayPrice = useMemo(() => {
-    if (product.name === "Region Change" && selectedOption1) {
-      return regionPricing[selectedOption1] || product.price;
-    }
+    if (selectedRegionPrice) return selectedRegionPrice;
     if (product.name === "BMW Genuine Reversing Camera" && selectedOption1) {
       return reversingCameraPricing[selectedOption1] || product.price;
     }
@@ -533,7 +527,7 @@ export default function ProductDetailClient({ product, products }: { product: Pr
       return `€${carplayRetrofitPricing[selectedOption2] || 340}`;
     }
     return product.price;
-  }, [product.name, product.price, selectedOption1, selectedOption2, selectedOption3, selectedOption4, selectedOption5, selectedOption6, aceModelPricing, aceFittingPricing, carplayRetrofitPricing]);
+  }, [product.name, product.price, selectedRegionPrice, selectedOption1, selectedOption2, selectedOption3, selectedOption4, selectedOption5, selectedOption6, aceModelPricing, aceFittingPricing, carplayRetrofitPricing]);
 
   // Use product images directly (all images always visible in gallery)
   const displayImages = product.images;
@@ -572,6 +566,8 @@ export default function ProductDetailClient({ product, products }: { product: Pr
   };
 
   const handleEnquire = () => {
+    if (!canEnquire) return;
+
     let message = `Hi, I'm interested in the *${product.name}*\n\n`;
 
     if (product.hasOptions && product.options) {
@@ -601,7 +597,8 @@ export default function ProductDetailClient({ product, products }: { product: Pr
       }
     }
 
-    message += `\n*Total Price:* ${displayPrice}\n\nCould you provide more details?`;
+    message += `\n*Total Price:* ${displayPrice}\n\n`;
+    message += isRegionChange ? "I’d like to book. My BMW or MINI model and year: " : "Could you provide more details?";
 
     // WhatsApp URL with Ireland country code (+353)
     const phoneNumber = "353876096830";
@@ -821,10 +818,25 @@ export default function ProductDetailClient({ product, products }: { product: Pr
   return (
     <div className="pt-20 min-h-screen bg-black">
       {/* JSON-LD Schema Markup for SEO and Google Shopping */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
-      />
+      {isRegionChange ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Service",
+            name: pageHeading,
+            description: product.seoDescription || product.description,
+            url: "https://m-coding.ie/products/region-change",
+            provider: { "@id": "https://m-coding.ie/#business" },
+            areaServed: { "@type": "AdministrativeArea", name: "Munster" },
+          }) }}
+        />
+      ) : (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
+        />
+      )}
       {/* Service Schema */}
       {serviceSchema && (
         <script
@@ -845,10 +857,12 @@ export default function ProductDetailClient({ product, products }: { product: Pr
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       {/* LocalBusiness Schema */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
-      />
+      {!isRegionChange && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
+        />
+      )}
 
       {/* Breadcrumb */}
       <div className="bg-zinc-950 border-b border-white/10">
@@ -880,7 +894,7 @@ export default function ProductDetailClient({ product, products }: { product: Pr
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             {/* Left Column - Image Gallery */}
-            <div>
+            <div className={isRegionChange ? "order-2 lg:order-none" : undefined}>
               {/* Main Image/Video Display */}
               <div className="relative bg-zinc-900/50 rounded-xl overflow-hidden mb-4" style={{ aspectRatio: "4/3" }}>
                 {showVideo && product.video && product.hasVideo ? (
@@ -1013,224 +1027,243 @@ export default function ProductDetailClient({ product, products }: { product: Pr
             </div>
 
             {/* Right Column - Product Info */}
-            <div>
-              <div className="mb-4">
-                <span className="inline-block px-3 py-1 bg-blue-500/20 text-blue-400 text-sm font-semibold rounded-full">
-                  {product.category}
-                </span>
-              </div>
-
-              <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">{product.name}</h1>
-
-              <div className="flex items-baseline space-x-4 mb-6">
-                <span className="text-4xl font-bold text-gradient">{displayPrice}</span>
-                <span className="font-semibold text-green-400">Available</span>
-              </div>
-
-              <div className="text-xl text-gray-300 mb-6 whitespace-pre-line">
-                {product.fullDescription?.split('\n\n').map((paragraph, idx) => (
-                  <p key={idx} className={idx > 0 ? 'mt-4' : ''}>
-                    {paragraph.split(/(\*\*\[.*?\]\(.*?\)\*\*|\*\*.*?\*\*|\[.*?\]\(.*?\))/).map((part, i) => {
-                      // Bold link with gradient: **[text](url)**
-                      if (part.startsWith('**[') && part.includes('](') && part.endsWith(')**')) {
-                        const linkMatch = part.slice(2, -2).match(/\[(.*?)\]\((.*?)\)/);
-                        if (linkMatch) {
-                          return (
-                            <Link key={i} href={linkMatch[2]} className="font-bold text-gradient hover:opacity-80 transition-opacity">
-                              {linkMatch[1]}
-                            </Link>
-                          );
-                        }
-                      }
-                      // Regular link: [text](url)
-                      if (part.startsWith('[') && part.includes('](') && part.endsWith(')')) {
-                        const linkMatch = part.match(/\[(.*?)\]\((.*?)\)/);
-                        if (linkMatch) {
-                          return (
-                            <Link key={i} href={linkMatch[2]} className="text-blue-400 hover:text-blue-300 underline transition-colors">
-                              {linkMatch[1]}
-                            </Link>
-                          );
-                        }
-                      }
-                      // Bold text: **text**
-                      if (part.startsWith('**') && part.endsWith('**')) {
-                        return <strong key={i} className="font-bold text-white">{part.slice(2, -2)}</strong>;
-                      }
-                      return part;
-                    })}
-                  </p>
-                )) || product.description}
-              </div>
-
-              {/* ACE Comparison Table - Only for Advanced Car Eye product */}
-              {product.name === "BMW Advanced Car Eye Dashcam" && <ACEComparisonTable />}
-
-              {/* CarPlay/Android Auto Retrofit Comparison Table */}
-              {product.name === "Apple CarPlay & Android Auto Retrofit" && <CarPlayComparisonTable />}
-
-              {/* Blog Post Link */}
-              {product.blogPostUrl && (
-                <Link
-                  href={product.blogPostUrl}
-                  className="inline-flex items-center space-x-2 text-blue-400 hover:text-blue-300 transition-colors mb-8 group"
-                >
-                  <Info size={18} />
-                  <span className="underline underline-offset-4 group-hover:no-underline">
-                    {product.blogPostLabel || "Learn More"}
+            <div className={isRegionChange ? "contents lg:block" : undefined}>
+              <div className={isRegionChange ? "order-1 lg:order-none" : undefined}>
+                <div className="mb-4">
+                  <span className="inline-block px-3 py-1 bg-blue-500/20 text-blue-400 text-sm font-semibold rounded-full">
+                    {product.category}
                   </span>
-                </Link>
-              )}
+                </div>
 
-              {/* Dropdown Options */}
-              {product.hasOptions && product.options && (
-                <div className="space-y-4 mb-8">
-                  <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2">
-                      {product.options.dropdown1.label}
-                    </label>
-                    <select
-                      value={selectedOption1}
-                      onChange={(e) => setSelectedOption1(e.target.value)}
-                      className="w-full px-4 py-3 bg-black/50 border border-white/10 rounded-lg text-white focus:outline-none focus:border-blue-500 transition-colors"
+                <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">{pageHeading}</h1>
+
+                <div className="flex items-baseline space-x-4 mb-6">
+                  <span className="text-4xl font-bold text-gradient">{displayPrice}</span>
+                  <span className="font-semibold text-green-400">Available</span>
+                </div>
+
+                {isRegionChange && (
+                  <div className="mb-6 rounded-xl border border-blue-500/25 bg-blue-950/25 p-5">
+                    <p className="mb-4 text-gray-300">Use our guide to identify your iDrive system, then select your version below to see the price.</p>
+                    <Link
+                      href={regionChangeGuideUrl}
+                      className="inline-flex rounded-lg bg-gradient-to-r from-blue-600 via-purple-600 to-red-600 px-5 py-3 font-semibold text-white transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300"
                     >
-                      <option value="">Select...</option>
-                      {product.options.dropdown1.choices.map((choice) => (
-                        <option key={choice} value={choice}>
-                          {choice}
-                        </option>
-                      ))}
-                    </select>
+                      Find your BMW iDrive version
+                    </Link>
                   </div>
+                )}
+              </div>
 
-                  {product.options.dropdown2 && (
-                    <div>
-                      <label className="block text-sm font-medium text-gray-300 mb-2">
-                        {product.options.dropdown2.label}
-                      </label>
-                      <select
-                        value={selectedOption2}
-                        onChange={(e) => setSelectedOption2(e.target.value)}
-                        disabled={product.name === "ZF / DCT Transmission Service" && !selectedOption1}
-                        className="w-full px-4 py-3 bg-black/50 border border-white/10 rounded-lg text-white focus:outline-none focus:border-blue-500 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                      >
-                        <option value="">Select...</option>
-                        {availableFluidOptions.map((choice) => (
-                          <option key={choice} value={choice}>
-                            {choice}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                  )}
-
-                  {product.options.dropdown3 && (
-                    <div>
-                      <label className="block text-sm font-medium text-gray-300 mb-2">
-                        {product.options.dropdown3.label}
-                      </label>
-                      <select
-                        value={selectedOption3}
-                        onChange={(e) => setSelectedOption3(e.target.value)}
-                        className="w-full px-4 py-3 bg-black/50 border border-white/10 rounded-lg text-white focus:outline-none focus:border-blue-500 transition-colors"
-                      >
-                        <option value="">Select...</option>
-                        {product.options.dropdown3.choices.map((choice) => (
-                          <option key={choice} value={choice}>
-                            {choice}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                  )}
-
-                  {product.options.dropdown4 && (
-                    <div>
-                      <label className="block text-sm font-medium text-gray-300 mb-2">
-                        {product.options.dropdown4.label}
-                      </label>
-                      <select
-                        value={selectedOption4}
-                        onChange={(e) => setSelectedOption4(e.target.value)}
-                        className="w-full px-4 py-3 bg-black/50 border border-white/10 rounded-lg text-white focus:outline-none focus:border-blue-500 transition-colors"
-                      >
-                        <option value="">Select...</option>
-                        {product.options.dropdown4.choices.map((choice) => (
-                          <option key={choice} value={choice}>
-                            {choice}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                  )}
-
-                  {product.options.dropdown5 && (
-                    <div>
-                      <label className="block text-sm font-medium text-gray-300 mb-2">
-                        {product.options.dropdown5.label}
-                      </label>
-                      <select
-                        value={selectedOption5}
-                        onChange={(e) => setSelectedOption5(e.target.value)}
-                        className="w-full px-4 py-3 bg-black/50 border border-white/10 rounded-lg text-white focus:outline-none focus:border-blue-500 transition-colors"
-                      >
-                        <option value="">Select...</option>
-                        {product.options.dropdown5.choices.map((choice) => (
-                          <option key={choice} value={choice}>
-                            {choice}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                  )}
-
-                  {product.options.dropdown6 && (
-                    <div>
-                      <label className="block text-sm font-medium text-gray-300 mb-2">
-                        {product.options.dropdown6.label}
-                      </label>
-                      <select
-                        value={selectedOption6}
-                        onChange={(e) => setSelectedOption6(e.target.value)}
-                        className="w-full px-4 py-3 bg-black/50 border border-white/10 rounded-lg text-white focus:outline-none focus:border-blue-500 transition-colors"
-                      >
-                        <option value="">Select...</option>
-                        {product.options.dropdown6.choices.map((choice) => (
-                          <option key={choice} value={choice}>
-                            {choice}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                  )}
+              <div className={isRegionChange ? "order-3 lg:order-none" : undefined}>
+                <div className="text-xl text-gray-300 mb-6 whitespace-pre-line">
+                  {product.fullDescription?.split('\n\n').map((paragraph, idx) => (
+                    <p key={idx} className={idx > 0 ? 'mt-4' : ''}>
+                      {paragraph.split(/(\*\*\[.*?\]\(.*?\)\*\*|\*\*.*?\*\*|\[.*?\]\(.*?\))/).map((part, i) => {
+                        // Bold link with gradient: **[text](url)**
+                        if (part.startsWith('**[') && part.includes('](') && part.endsWith(')**')) {
+                          const linkMatch = part.slice(2, -2).match(/\[(.*?)\]\((.*?)\)/);
+                          if (linkMatch) {
+                            return (
+                              <Link key={i} href={linkMatch[2]} className="font-bold text-gradient hover:opacity-80 transition-opacity">
+                                {linkMatch[1]}
+                              </Link>
+                            );
+                          }
+                        }
+                        // Regular link: [text](url)
+                        if (part.startsWith('[') && part.includes('](') && part.endsWith(')')) {
+                          const linkMatch = part.match(/\[(.*?)\]\((.*?)\)/);
+                          if (linkMatch) {
+                            return (
+                              <Link key={i} href={linkMatch[2]} className="text-blue-400 hover:text-blue-300 underline transition-colors">
+                                {linkMatch[1]}
+                              </Link>
+                            );
+                          }
+                        }
+                        // Bold text: **text**
+                        if (part.startsWith('**') && part.endsWith('**')) {
+                          return <strong key={i} className="font-bold text-white">{part.slice(2, -2)}</strong>;
+                        }
+                        return part;
+                      })}
+                    </p>
+                  )) || product.description}
                 </div>
-              )}
 
-              {/* Enquire Button */}
-              <button
-                onClick={handleEnquire}
-                className="w-full px-8 py-4 rounded-lg font-bold text-lg transition-all flex items-center justify-center space-x-2 mb-8 bg-gradient-to-r from-blue-600 via-purple-600 to-red-600 text-white hover:opacity-90 shadow-xl shadow-blue-500/30"
-              >
-                <ShoppingCart size={24} />
-                <span>{product.inStock ? (product.category === "Servicing" ? "Enquire About This Service" : "Enquire About This Product") : "Available"}</span>
-              </button>
+                {/* ACE Comparison Table - Only for Advanced Car Eye product */}
+                {product.name === "BMW Advanced Car Eye Dashcam" && <ACEComparisonTable />}
 
-              {/* Quick Info Cards */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-                <div className="bg-zinc-900/50 border border-white/10 rounded-lg p-4 text-center">
-                  <Shield className="text-blue-500 mx-auto mb-2" size={24} />
-                  <div className="text-sm text-gray-400">Warranty</div>
-                  <div className="text-white font-semibold">{product.specifications?.["Warranty"] || "30 days"}</div>
-                </div>
-                <div className="bg-zinc-900/50 border border-white/10 rounded-lg p-4 text-center">
-                  <Info className="text-purple-500 mx-auto mb-2" size={24} />
-                  <div className="text-sm text-gray-400">Availability</div>
-                  <div className="text-white font-semibold">{product.inStock ? "In Stock" : "Special Order"}</div>
-                </div>
-                <div className="bg-zinc-900/50 border border-white/10 rounded-lg p-4 text-center">
-                  <Wrench className="text-red-500 mx-auto mb-2" size={24} />
-                  <div className="text-sm text-gray-400">Installation</div>
-                  <div className="text-white font-semibold">{product.specifications?.["Installation"] || "In-House"}</div>
+                {/* CarPlay/Android Auto Retrofit Comparison Table */}
+                {product.name === "Apple CarPlay & Android Auto Retrofit" && <CarPlayComparisonTable />}
+
+                {/* Blog Post Link */}
+                {product.blogPostUrl && (
+                  <Link
+                    href={product.blogPostUrl}
+                    className="inline-flex items-center space-x-2 text-blue-400 hover:text-blue-300 transition-colors mb-8 group"
+                  >
+                    <Info size={18} />
+                    <span className="underline underline-offset-4 group-hover:no-underline">
+                      {product.blogPostLabel || "Learn More"}
+                    </span>
+                  </Link>
+                )}
+
+                {/* Dropdown Options */}
+                {product.hasOptions && product.options && (
+                  <div className="space-y-4 mb-8">
+                    <div>
+                      <label className="block text-sm font-medium text-gray-300 mb-2">
+                        {product.options.dropdown1.label}
+                      </label>
+                      <select
+                        value={selectedOption1}
+                        onChange={(e) => setSelectedOption1(e.target.value)}
+                        className="w-full px-4 py-3 bg-black/50 border border-white/10 rounded-lg text-white focus:outline-none focus:border-blue-500 transition-colors"
+                      >
+                        <option value="">Select...</option>
+                        {product.options.dropdown1.choices.map((choice) => (
+                          <option key={choice} value={choice}>
+                            {choice}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    {product.options.dropdown2 && (
+                      <div>
+                        <label className="block text-sm font-medium text-gray-300 mb-2">
+                          {product.options.dropdown2.label}
+                        </label>
+                        <select
+                          value={selectedOption2}
+                          onChange={(e) => setSelectedOption2(e.target.value)}
+                          disabled={product.name === "ZF / DCT Transmission Service" && !selectedOption1}
+                          className="w-full px-4 py-3 bg-black/50 border border-white/10 rounded-lg text-white focus:outline-none focus:border-blue-500 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                        >
+                          <option value="">Select...</option>
+                          {availableFluidOptions.map((choice) => (
+                            <option key={choice} value={choice}>
+                              {choice}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    )}
+
+                    {product.options.dropdown3 && (
+                      <div>
+                        <label className="block text-sm font-medium text-gray-300 mb-2">
+                          {product.options.dropdown3.label}
+                        </label>
+                        <select
+                          value={selectedOption3}
+                          onChange={(e) => setSelectedOption3(e.target.value)}
+                          className="w-full px-4 py-3 bg-black/50 border border-white/10 rounded-lg text-white focus:outline-none focus:border-blue-500 transition-colors"
+                        >
+                          <option value="">Select...</option>
+                          {product.options.dropdown3.choices.map((choice) => (
+                            <option key={choice} value={choice}>
+                              {choice}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    )}
+
+                    {product.options.dropdown4 && (
+                      <div>
+                        <label className="block text-sm font-medium text-gray-300 mb-2">
+                          {product.options.dropdown4.label}
+                        </label>
+                        <select
+                          value={selectedOption4}
+                          onChange={(e) => setSelectedOption4(e.target.value)}
+                          className="w-full px-4 py-3 bg-black/50 border border-white/10 rounded-lg text-white focus:outline-none focus:border-blue-500 transition-colors"
+                        >
+                          <option value="">Select...</option>
+                          {product.options.dropdown4.choices.map((choice) => (
+                            <option key={choice} value={choice}>
+                              {choice}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    )}
+
+                    {product.options.dropdown5 && (
+                      <div>
+                        <label className="block text-sm font-medium text-gray-300 mb-2">
+                          {product.options.dropdown5.label}
+                        </label>
+                        <select
+                          value={selectedOption5}
+                          onChange={(e) => setSelectedOption5(e.target.value)}
+                          className="w-full px-4 py-3 bg-black/50 border border-white/10 rounded-lg text-white focus:outline-none focus:border-blue-500 transition-colors"
+                        >
+                          <option value="">Select...</option>
+                          {product.options.dropdown5.choices.map((choice) => (
+                            <option key={choice} value={choice}>
+                              {choice}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    )}
+
+                    {product.options.dropdown6 && (
+                      <div>
+                        <label className="block text-sm font-medium text-gray-300 mb-2">
+                          {product.options.dropdown6.label}
+                        </label>
+                        <select
+                          value={selectedOption6}
+                          onChange={(e) => setSelectedOption6(e.target.value)}
+                          className="w-full px-4 py-3 bg-black/50 border border-white/10 rounded-lg text-white focus:outline-none focus:border-blue-500 transition-colors"
+                        >
+                          <option value="">Select...</option>
+                          {product.options.dropdown6.choices.map((choice) => (
+                            <option key={choice} value={choice}>
+                              {choice}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {/* Enquire Button */}
+                <button
+                  onClick={handleEnquire}
+                  disabled={!canEnquire}
+                  className="w-full px-8 py-4 rounded-lg font-bold text-lg transition-all flex items-center justify-center space-x-2 mb-8 bg-gradient-to-r from-blue-600 via-purple-600 to-red-600 text-white hover:opacity-90 shadow-xl shadow-blue-500/30 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  <ShoppingCart size={24} />
+                  <span>{isRegionChange
+                    ? (canEnquire ? "Enquire About Region Change" : "Select your iDrive version to enquire")
+                    : product.inStock ? (product.category === "Servicing" ? "Enquire About This Service" : "Enquire About This Product") : "Available"}</span>
+                </button>
+
+                {/* Quick Info Cards */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                  <div className="bg-zinc-900/50 border border-white/10 rounded-lg p-4 text-center">
+                    <Shield className="text-blue-500 mx-auto mb-2" size={24} />
+                    <div className="text-sm text-gray-400">Warranty</div>
+                    <div className="text-white font-semibold">{product.specifications?.["Warranty"] || "30 days"}</div>
+                  </div>
+                  <div className="bg-zinc-900/50 border border-white/10 rounded-lg p-4 text-center">
+                    <Info className="text-purple-500 mx-auto mb-2" size={24} />
+                    <div className="text-sm text-gray-400">Availability</div>
+                    <div className="text-white font-semibold">{product.inStock ? "In Stock" : "Special Order"}</div>
+                  </div>
+                  <div className="bg-zinc-900/50 border border-white/10 rounded-lg p-4 text-center">
+                    <Wrench className="text-red-500 mx-auto mb-2" size={24} />
+                    <div className="text-sm text-gray-400">Installation</div>
+                    <div className="text-white font-semibold">{product.specifications?.["Installation"] || "In-House"}</div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1437,9 +1470,10 @@ export default function ProductDetailClient({ product, products }: { product: Pr
                 </div>
                 <button
                   onClick={handleEnquire}
-                  className="px-6 py-2.5 bg-gradient-to-r from-blue-600 via-purple-600 to-red-600 text-white font-semibold rounded-lg hover:opacity-90 transition-all whitespace-nowrap"
+                  disabled={!canEnquire}
+                  className="px-6 py-2.5 bg-gradient-to-r from-blue-600 via-purple-600 to-red-600 text-white font-semibold rounded-lg hover:opacity-90 transition-all whitespace-nowrap disabled:cursor-not-allowed disabled:opacity-50"
                 >
-                  Enquire Now
+                  {canEnquire ? "Enquire Now" : "Choose iDrive"}
                 </button>
               </div>
             </div>

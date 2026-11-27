@@ -463,7 +463,6 @@ export default function ServicesPage() {
               <ul className="space-y-3 mb-8">
                 {[
                   "Feature Activation & Enabling",
-                  "Navigation and Region Changes",
                   "Navigation & Maps Updates",
                   "Digital Speedometer Activation",
                   "Start/Stop Behavior Customization",
@@ -477,6 +476,9 @@ export default function ServicesPage() {
                   </li>
                 ))}
               </ul>
+              <Link href="/products/region-change" className="inline-flex rounded-lg border border-purple-400/40 bg-gradient-to-r from-blue-600/25 via-purple-600/25 to-red-600/20 px-5 py-3 font-semibold text-white hover:border-purple-300">
+                BMW and MINI iDrive region changes
+              </Link>
             </div>
           </div>
         </div>

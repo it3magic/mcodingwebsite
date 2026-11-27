@@ -1,5 +1,7 @@
 // Product data structure and content
 
+import { regionChangeOptions, regionChangeStartingPrice } from "@/lib/region-change";
+
 export type Product = {
   id: number;
   slug: string;
@@ -60,7 +62,7 @@ export const products: Product[] = [
     slug: "region-change",
     name: "Region Change",
     category: "Coding",
-    price: "€350",
+    price: regionChangeStartingPrice,
     images: [
       "https://ugc.same-assets.com/EmMFPG3rG_oDSu5bQcFeNHer-H9SM76B.jpeg",
       "https://ugc.same-assets.com/ngUClO1P5cjV-5FA3tHv2dLN7fDs3qHf.jpeg",
@@ -69,13 +71,17 @@ export const products: Product[] = [
     ],
     video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
     hasVideo: false, // Disabled for now - will be enabled when custom video is added
-    description: "In-House region change service with navigation and map updates",
-    fullDescription: "Our comprehensive region change service updates your BMW or MINI's software to match your current location, enabling proper navigation functionality, correct map data, and region-specific features such as DRL and disabling legal warnings. This service is essential for imported vehicles.",
+    seoTitle: "BMW & MINI Region Change in Munster",
+    seoDescription: "BMW and MINI iDrive region changes for Japanese, US and Australian imports. European maps and Irish radio settings, fitted in Ardfinnan, Co. Tipperary.",
+    description: "iDrive region changes for imported BMWs and MINIs at our workshop in Ardfinnan, Co. Tipperary.",
+    fullDescription: `Bought a BMW or MINI imported from Japan, the USA or Australia? We code compatible iDrive systems for use in Ireland at our workshop in Ardfinnan, Co. Tipperary.
+
+If your Japanese import still shows Japanese maps or misses Irish FM stations, we can check the iDrive version, install the latest European maps available for it and adjust the radio for local stations. Daytime running light (DRL) settings and unwanted startup messages or tones can also be adjusted where supported.`,
     features: [
       "Complete navigation system region update",
-      "Map data updates for Ireland/Europe",
-      "Legal Disclaimer disabling and Region specific Lighting settings.",
-      "Radio frequency adjustment for local stations",
+      "Latest European maps available for your iDrive version",
+      "DRL setup and supported startup message and tone adjustments",
+      "Radio frequency setup for Irish stations",
       "Language and unit conversion settings",
       "FSC (BMW map activation) code generation",
     ],
@@ -85,21 +91,26 @@ export const products: Product[] = [
       "Compatible Models": "All Large Screen BMW & MINI with iDrive",
       "iDrive Versions": "CIC, NBT, NBT EVO, MGU, ID8, ID8.5",
     },
-    compatibility: "Compatible with all BMW and MINI models equipped with large screen iDrive navigation systems from 2008 onwards",
-    installation: "Service is performed at our workshop. Vehicle programming is completed on-site with full diagnostic testing to ensure all systems function correctly.",
+    compatibility: "We work with compatible BMW and MINI navigation systems, including CIC, NBT, NBT EVO, MGU, iDrive 8 and iDrive 8.5. Use the iDrive guide on this page to find your system.",
+    installation: "We carry out the work by appointment in Ardfinnan, Co. Tipperary (E91 YX50). We test the updated navigation and radio settings after programming.",
+    faqs: [
+      {
+        question: "Can you convert a Japanese import BMW or MINI for use in Ireland?",
+        answer: "Yes, on compatible iDrive systems. We can check which European maps are available, set up the radio for Irish stations and confirm which region-specific settings can be changed on your car.",
+      },
+      {
+        question: "How much does a BMW iDrive region change cost?",
+        answer: "Pricing depends on the iDrive version. Use our iDrive guide to identify your system, then select it above to see the price for your version.",
+      },
+      {
+        question: "Where is the region change done?",
+        answer: "The work is done by appointment at our workshop in Ardfinnan, Co. Tipperary, E91 YX50. We check the car's iDrive version before confirming the work.",
+      },
+    ],
     inStock: true,
     featured: true,
     hasOptions: true,
-    options: {
-      dropdown1: {
-        label: "iDrive Version",
-        choices: ["CIC", "NBT", "NBT EVO", "MGU", "ID8", "ID8.5"],
-      },
-      dropdown2: {
-        label: "From Region:",
-        choices: ["USA", "Japan", "Australia"],
-      },
-    },
+    options: regionChangeOptions,
   },
   {
     id: 2,

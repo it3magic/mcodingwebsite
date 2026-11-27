@@ -792,6 +792,8 @@ Still not sure which iDrive system you have? We're here to help:
 
 **[Compare CarPlay and Android Auto retrofit options](/products/carplay-android-auto-retrofit)**
 
+If your imported BMW or MINI still has overseas maps or radio settings, see our **[BMW and MINI iDrive region change service](/products/region-change)** in Ardfinnan, Co. Tipperary.
+
 **[Contact Us for Consultation](/contact)**
     `,
     category: "Coding",
